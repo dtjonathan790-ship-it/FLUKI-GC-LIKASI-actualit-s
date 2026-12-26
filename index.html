@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d30">
+<title>FLUKI GC LIKASI</title>
+<style>
+:root{--green:#123d30;--green2:#176b4d;--gold:#c6a45b;--bg:#f2f5f3}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#202923}
+header{background:var(--green);color:white;padding:27px 16px;text-align:center;border-bottom:5px solid var(--gold)}
+header h1{margin:0;font-size:25px;letter-spacing:1px}
+header p{margin:9px 0 0;color:#e4d6ad}
+nav{display:flex;flex-wrap:wrap;justify-content:center;background:#fff;box-shadow:0 2px 7px #0001}
+nav button{border:0;background:white;padding:14px 12px;color:var(--green);font-weight:bold;cursor:pointer}
+nav button:hover{background:#e6eee9}
+main{max-width:1050px;margin:22px auto;padding:0 13px}
+section{display:none}
+section.active{display:block}
+.card{background:white;padding:19px;border-radius:12px;margin-bottom:17px;box-shadow:0 2px 10px #0000000c}
+h2{color:var(--green);margin-top:0}
+h3{color:var(--green)}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd6d0;border-radius:7px;margin:7px 0 12px;font-size:15px}
+button.action{background:var(--green2);color:white;border:0;padding:12px 17px;border-radius:7px;font-weight:bold;cursor:pointer;margin:4px}
+button.danger{background:#a63838}
+button:disabled{opacity:.5}
+.item{border-bottom:1px solid #e5eae6;padding:12px 0}
+.small{font-size:12px;color:#718078}
+.tag{display:inline-block;background:#e4eee7;color:var(--green);padding:5px 9px;border-radius:20px;font-size:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hidden{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:9px;border-bottom:1px solid #ddd;text-align:left}
+footer{text-align:center;padding:25px;color:#68756e;font-size:13px}
+.notice{background:#fff4d8;padding:12px;border-radius:7px;color:#715a1d}
+@media(max-width:600px){.row{grid-template-columns:1fr}nav button{padding:12px 8px;font-size:12px}header h1{font-size:21px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>FLUKI GC LIKASI</h1>
+<p>Actualités, productions, divers</p>
+<p>Héritage du Saint-Esprit</p>
+</header>
+
+<nav>
+<button onclick="showPage('accueil')">Accueil</button>
+<button onclick="showPage('actualites')">Actualités</button>
+<button onclick="showPage('productions')">Productions</button>
+<button onclick="showPage('activites')">Activités</button>
+<button onclick="showPage('admin')">Administration</button>
+</nav>
+
+<main>
+
+<section id="accueil" class="active">
+<div class="card">
+<h2>Bienvenue au FLUKI GC LIKASI</h2>
+<p>Bienvenue sur la plateforme d'information du Groupe Central de Likasi.</p>
+<p>Retrouvez ici nos actualités, productions musicales, activités et événements.</p>
+</div>
+<div class="card">
+<h2>Dernières actualités</h2>
+<div id="homeNews">Chargement...</div>
+</div>
+</section>
+
+<section id="actualites">
+<div class="card">
+<h2>Actualités du Groupe Central</h2>
+<div id="newsList">Chargement...</div>
+</div>
+</section>
+
+<section id="productions">
+<div class="card">
+<h2>Nos productions</h2>
+<div id="productionList">Chargement...</div>
+</div>
+</section>
+
+<section id="activites">
+<div class="card">
+<h2>Activités du Groupe Central</h2>
+<div id="activityList">Chargement...</div>
+</div>
+</section>
+
+<section id="admin">
+
+<div class="card" id="loginCard">
+<h2>Espace administratif</h2>
+<p class="small">Accès réservé à l'administrateur.</p>
+<input id="email" type="email" placeholder="Adresse e-mail">
+<input id="password" type="password" placeholder="Mot de passe">
+<button class="action" onclick="login()">SE CONNECTER</button>
+<p id="loginMessage"></p>
+</div>
+
+<div id="adminPanel" class="hidden">
+
+<div class="card">
+<h2>Administration FLUKI GC LIKASI</h2>
+<p>Session : <strong id="adminIdentity"></strong></p>
+<button class="action danger" onclick="logout()">Déconnexion</button>
+</div>
+
+<div class="card">
+<h2>Publier une actualité</h2>
+<input id="newsTitle" placeholder="Titre de l'actualité">
+<textarea id="newsText" rows="4" placeholder="Contenu de l'actualité"></textarea>
+<select id="newsCategory">
+<option>Actualité</option>
+<option>Production</option>
+<option>Annonce</option>
+</select>
+<button class="action" onclick="publishNews()">PUBLIER</button>
+</div>
+
+<div class="card">
+<h2>Gestion des membres</h2>
+<p>Enregistre les noms permanents des flûtistes par partition. Ils seront repris automatiquement dans les nouveaux registres.</p>
+<select id="partition">
+<option>FLÛTE 1</option>
+<option>FLÛTE 2</option>
+<option>FLÛTE 3</option>
+<option>FLÛTE 4</option>
+<option>BATTERIE</option>
+</select>
+<textarea id="memberNames" rows="7" placeholder="Un nom par ligne"></textarea>
+<button class="action" onclick="saveMembers()">ENREGISTRER LES MEMBRES</button>
+<p id="memberMessage"></p>
+</div>
+
+<div class="card">
+<h2>Créer une nouvelle activité et son registre</h2>
+<input id="activityTitle" placeholder="Nom de l'activité">
+<div class="row">
+<select id="activityType">
+<option>Répétition</option>
+<option>Concert</option>
+<option>Culte</option>
+<option>Réunion</option>
+<option>Formation</option>
+<option>Autre activité</option>
+</select>
+<input id="activityDate" type="date">
+</div>
+<textarea id="activityDescription" rows="3" placeholder="Description de l'activité"></textarea>
+<button class="action" onclick="createActivity()">CRÉER LE REGISTRE AUTOMATIQUEMENT</button>
+<p id="activityMessage"></p>
+</div>
+
+<div class="card">
+<h2>Registres et évaluations</h2>
+<div id="registerList">Chargement...</div>
+</div>
+
+<div class="card">
+<h2>Fréquentation du site</h2>
+<p class="small">Les visiteurs sans compte sont enregistrés anonymement. Le nom est facultatif et ne peut être vérifié.</p>
+<div id="visitorStats">Chargement...</div>
+</div>
+
+<div class="card">
+<h2>Historique des visites</h2>
+<div id="visitorList">Chargement...</div>
+</div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+FLUKI GC LIKASI<br>
+Actualités, productions, divers<br>
+Héritage du Saint-Esprit
+</footer>
+
+<script type="module">
+import {initializeApp} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,onAuthStateChanged,signInAnonymously,
+ signInWithEmailAndPassword,signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getDatabase,ref,push,set,get,onValue,update
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyAhhWntamHg9pkroRhZlv8Fw8ZY_0_Nnsk",
+ authDomain:"fluki-groupe.firebaseapp.com",
+ databaseURL:"https://fluki-groupe-default-rtdb.firebaseio.com",
+ projectId:"fluki-groupe",
+ storageBucket:"fluki-groupe.firebasestorage.app",
+ messagingSenderId:"998777967564",
+ appId:"1:998777967564:web:d5f5bf4f44c1c1bae04369"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getDatabase(app);
+
+const ADMIN_EMAIL="dtjonathan790@gmail.com";
+let isAdmin=false;
+let activitiesCache={};
+
+window.showPage=function(id){
+ document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+};
+
+function safe(value){
+ const d=document.createElement("div");
+ d.textContent=value??"";
+ return d.innerHTML;
+}
+
+function dateText(v){
+ if(!v)return "";
+ return safe(v);
+}
+
+// Connexion automatique anonyme pour les visiteurs
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  try{await signInAnonymously(auth)}catch(e){
+   console.error(e);
+  }
+  return;
+ }
+
+ isAdmin=!user.isAnonymous && user.email?.toLowerCase()===ADMIN_EMAIL;
+
+ document.getElementById("loginCard").classList.toggle("hidden",isAdmin);
+ document.getElementById("adminPanel").classList.toggle("hidden",!isAdmin);
+
+ if(isAdmin){
+  document.getElementById("adminIdentity").textContent=user.email;
+  loadAdminData();
+ }
+});
+
+window.login=async function(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const msg=document.getElementById("loginMessage");
+ if(email.toLowerCase()!==ADMIN_EMAIL){
+  msg.textContent="Compte administrateur non autorisé.";
+  return;
+ }
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+  msg.textContent="Connexion réussie.";
+ }catch(e){
+  msg.textContent="Erreur de connexion : "+e.message;
+ }
+};
+
+window.logout=async function(){
+ await signOut(auth);
+ showPage("accueil");
+};
+
+function listen(path,callback){
+ onValue(ref(db,path),snapshot=>{
+  callback(snapshot.val()||{});
+ },error=>console.error(error));
+}
+
+// Actualités
+function renderNews(data,target){
+ const entries=Object.entries(data).reverse();
+ const html=entries.map(([id,n])=>`
+ <div class="item">
+ <span class="tag">${safe(n.category)}</span>
+ <h3>${safe(n.title)}</h3>
+ <p>${safe(n.text)}</p>
+ <div class="small">${dateText(n.date)}</div>
+ </div>`).join("");
+ document.getElementById(target).innerHTML=html||"Aucune publication pour le moment.";
+}
+
+listen("site/news",data=>{
+ renderNews(data,"newsList");
+ renderNews(Object.fromEntries(Object.entries(data).slice(-3).reverse()),"homeNews");
+});
+
+window.publishNews=async function(){
+ if(!isAdmin)return;
+ const title=document.getElementById("newsTitle").value.trim();
+ const text=document.getElementById("newsText").value.trim();
+ const category=document.getElementById("newsCategory").value;
+ if(!title||!text){alert("Remplis le titre et le contenu.");return;}
+ await set(push(ref(db,"site/news")),{title,text,category,date:new Date().toLocaleString("fr-FR")});
+ document.getElementById("newsTitle").value="";
+ document.getElementById("newsText").value="";
+ alert("Actualité publiée.");
+};
+
+// Productions
+listen("site/activities",data=>{
+ activitiesCache=data;
+ const entries=Object.entries(data).reverse();
+ const productions=entries.filter(([id,a])=>
+ ["Concert","Culte"].includes(a.type));
+ document.getElementById("productionList").innerHTML=
+ productions.map(([id,a])=>`
+ <div class="item"><h3>${safe(a.title)}</h3>
+ <span class="tag">${safe(a.type)}</span>
+ <p>${safe(a.description)}</p>
+ <p class="small">${dateText(a.date)}</p></div>`).join("")||"Aucune production publiée.";
+
+ document.getElementById("activityList").innerHTML=
+ entries.map(([id,a])=>`
+ <div class="item"><h3>${safe(a.title)}</h3>
+ <span class="tag">${safe(a.type)}</span>
+ <p>${safe(a.description)}</p>
+ <p class="small">${dateText(a.date)}</p></div>`).join("")||"Aucune activité enregistrée.";
+
+ if(isAdmin)renderRegisters(data);
+});
+
+// Membres permanents
+window.saveMembers=async function(){
+ if(!isAdmin)return;
+ const partition=document.getElementById("partition").value;
+ const names=document.getElementById("memberNames").value
+ .split("\n").map(x=>x.trim()).filter(Boolean);
+ const unique=[...new Set(names)];
+ await set(ref(db,"site/members/"+partition),unique);
+ document.getElementById("memberMessage").textContent=
+ unique.length+" membres enregistrés pour "+partition+".";
+};
+
+// Création automatique d'un registre
+window.createActivity=async function(){
+ if(!isAdmin)return;
+ const title=document.getElementById("activityTitle").value.trim();
+ const type=document.getElementById("activityType").value;
+ const date=document.getElementById("activityDate").value;
+ const description=document.getElementById("activityDescription").value.trim();
+ const msg=document.getElementById("activityMessage");
+ if(!title||!date){msg.textContent="Indique le titre et la date.";return;}
+
+ try{
+  const membersSnap=await get(ref(db,"site/members"));
+  const members=membersSnap.val()||{};
+  const register={};
+
+  for(const [partition,names] of Object.entries(members)){
+   register[partition]={};
+   (Array.isArray(names)?names:Object.values(names)).forEach((name,i)=>{
+    const key="m"+i;
+    register[partition][key]={name,attendance:"absent"};
+   });
+  }
+
+  const activityRef=push(ref(db,"site/activities"));
+  await set(activityRef,{
+   title,type,date,description,
+   createdAt:Date.now(),
+   createdBy:ADMIN_EMAIL,
+   register
+  });
+
+  document.getElementById("activityTitle").value="";
+  document.getElementById("activityDescription").value="";
+  msg.textContent="Activité et registre créés avec "+Object.values(members).reduce((n,x)=>n+(Array.isArray(x)?x.length:Object.keys(x).length),0)+" membres.";
+ }catch(e){
+  msg.textContent="Erreur : "+e.message;
+ }
+};
+
+// Registres et pourcentages
+function renderRegisters(data){
+ const entries=Object.entries(data).reverse();
+ document.getElementById("registerList").innerHTML=entries.map(([id,a])=>{
+  let total=0,present=0;
+  Object.values(a.register||{}).forEach(part=>{
+   Object.values(part||{}).forEach(m=>{
+    total++;
+    if(m.attendance==="present")present++;
+   });
+  });
+  const pct=total?Math.round(present/total*100):0;
+  return `<div class="item">
+  <h3>${safe(a.title)}</h3>
+  <p>${safe(a.type)} – ${dateText(a.date)}</p>
+  <p>Présences : ${present}/${total} – Évaluation : ${pct}%</p>
+  <button class="action" onclick="openRegister('${id}')">OUVRIR LE REGISTRE</button>
+  </div>`;
+ }).join("")||"Aucun registre.";
+}
+
+window.openRegister=function(id){
+ const a=activitiesCache[id];
+ if(!a||!isAdmin)return;
+ let html=`<h3>${safe(a.title)}</h3>`;
+ for(const [partition,members] of Object.entries(a.register||{})){
+  html+=`<h3>${safe(partition)}</h3>`;
+  for(const [key,m] of Object.entries(members)){
+   html+=`<div class="item">${safe(m.name)}
+   <select id="att_${safe(id)}_${safe(partition)}_${safe(key)}">
+   <option value="absent" ${m.attendance==="absent"?"selected":""}>Absent</option>
+   <option value="present" ${m.attendance==="present"?"selected":""}>Présent</option>
+   <option value="excused" ${m.attendance==="excused"?"selected":""}>Excusé</option>
+   </select></div>`;
+  }
+ }
+ html+=`<button class="action" onclick="saveRegister('${id}')">ENREGISTRER LES PRÉSENCES</button>`;
+ const box=document.getElementById("registerList");
+ box.innerHTML=html;
+};
+
+window.saveRegister=async function(id){
+ if(!isAdmin)return;
+ const a=activitiesCache[id];
+ if(!a)return;
+ const changes={};
+ for(const [partition,members] of Object.entries(a.register||{})){
+  for(const [key,m] of Object.entries(members)){
+   const select=document.getElementById(`att_${id}_${partition}_${key}`);
+   if(select)changes[`site/activities/${id}/register/${partition}/${key}/attendance`]=select.value;
+  }
+ }
+ try{
+  await update(ref(db),changes);
+  alert("Présences enregistrées.");
+ }catch(e){alert("Erreur : "+e.message);}
+};
+
+// Suivi des visiteurs sans compte
+async function trackVisit(){
+ const user=auth.currentUser;
+ if(!user)return;
+ const sessionKey="flukiVisit_"+new Date().toISOString().slice(0,10);
+ if(sessionStorage.getItem(sessionKey))return;
+ const visitorId=localStorage.getItem("flukiVisitorId")||
+ "visiteur_"+Math.random().toString(36).slice(2)+Date.now();
+ localStorage.setItem("flukiVisitorId",visitorId);
+ try{
+  await set(push(ref(db,"site/visits")),{
+   visitorId,
+   page:location.pathname,
+   date:new Date().toLocaleString("fr-FR"),
+   timestamp:Date.now()
+  });
+  sessionStorage.setItem(sessionKey,"1");
+ }catch(e){console.error("Visite non enregistrée",e);}
+}
+
+onAuthStateChanged(auth,user=>{
+ if(user)trackVisit();
+});
+
+function loadAdminData(){
+ listen("site/visits",data=>{
+  const visits=Object.values(data);
+  const unique=new Set(visits.map(v=>v.visitorId)).size;
+  document.getElementById("visitorStats").innerHTML=
+  `<h3>${visits.length} visites enregistrées</h3>
+  <p>${unique} visiteurs identifiés par identifiant anonyme.</p>`;
+  document.getElementById("visitorList").innerHTML=
+  visits.slice(-50).reverse().map(v=>
+  `<div class="item"><strong>${safe(v.visitorId)}</strong>
+  <p>${safe(v.page)}</p><span class="small">${safe(v.date)}</span></div>`
+  ).join("")||"Aucune visite enregistrée.";
+ });
+}
+</script>
+</body>
+</html>
