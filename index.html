@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123d30">
-<title>FLUKI GC LIKASI</title>
+<title>FLUKI GC LIKASI ACTUALITÉS</title>
 <style>
 :root{--green:#123d30;--green2:#176b4d;--gold:#c6a45b;--bg:#f2f5f3}
 *{box-sizing:border-box}
@@ -20,8 +20,8 @@ main{max-width:1050px;margin:22px auto;padding:0 13px}
 section{display:none}
 section.active{display:block}
 .card{background:white;padding:19px;border-radius:12px;margin-bottom:17px;box-shadow:0 2px 10px #0000000c}
-h2{color:var(--green);margin-top:0}
-h3{color:var(--green)}
+h2,h3{color:var(--green)}
+h2{margin-top:0}
 input,select,textarea{width:100%;padding:12px;border:1px solid #ccd6d0;border-radius:7px;margin:7px 0 12px;font-size:15px}
 button.action{background:var(--green2);color:white;border:0;padding:12px 17px;border-radius:7px;font-weight:bold;cursor:pointer;margin:4px}
 button.danger{background:#a63838}
@@ -35,7 +35,14 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:9px;border-bottom:1px solid #ddd;text-align:left}
 footer{text-align:center;padding:25px;color:#68756e;font-size:13px}
 .notice{background:#fff4d8;padding:12px;border-radius:7px;color:#715a1d}
-@media(max-width:600px){.row{grid-template-columns:1fr}nav button{padding:12px 8px;font-size:12px}header h1{font-size:21px}}
+#visitorGate{max-width:550px;margin:35px auto;padding:15px}
+#visitorGate .card{border-top:5px solid var(--gold)}
+.status{padding:10px;background:#e4eee7;border-radius:7px;color:var(--green)}
+@media(max-width:600px){
+ .row{grid-template-columns:1fr}
+ nav button{padding:12px 8px;font-size:12px}
+ header h1{font-size:21px}
+}
 </style>
 </head>
 <body>
@@ -46,6 +53,28 @@ footer{text-align:center;padding:25px;color:#68756e;font-size:13px}
 <p>Héritage du Saint-Esprit</p>
 </header>
 
+<div id="visitorGate" class="hidden">
+<div class="card">
+<h2>Identification du visiteur</h2>
+<p>Bienvenue sur la plateforme du FLUKI Groupe Central de Likasi.</p>
+<p>Veuillez renseigner votre identité pour accéder aux informations.</p>
+<input id="visitorName" placeholder="Nom et postnom">
+<input id="visitorFunction" placeholder="Fonction au sein du FLUKI">
+<select id="visitorPartition">
+<option value="">Choisir une partition</option>
+<option>FLÛTE 1</option>
+<option>FLÛTE 2</option>
+<option>FLÛTE 3</option>
+<option>FLÛTE 4</option>
+<option>BATTERIE</option>
+<option>Autre</option>
+</select>
+<button class="action" onclick="registerVisitor()">VALIDER MON IDENTITÉ</button>
+<p id="visitorMessage"></p>
+</div>
+</div>
+
+<div id="siteContent" class="hidden">
 <nav>
 <button onclick="showPage('accueil')">Accueil</button>
 <button onclick="showPage('actualites')">Actualités</button>
@@ -55,7 +84,6 @@ footer{text-align:center;padding:25px;color:#68756e;font-size:13px}
 </nav>
 
 <main>
-
 <section id="accueil" class="active">
 <div class="card">
 <h2>Bienvenue au FLUKI GC LIKASI</h2>
@@ -90,7 +118,6 @@ footer{text-align:center;padding:25px;color:#68756e;font-size:13px}
 </section>
 
 <section id="admin">
-
 <div class="card" id="loginCard">
 <h2>Espace administratif</h2>
 <p class="small">Accès réservé à l'administrateur.</p>
@@ -101,11 +128,10 @@ footer{text-align:center;padding:25px;color:#68756e;font-size:13px}
 </div>
 
 <div id="adminPanel" class="hidden">
-
 <div class="card">
 <h2>Administration FLUKI GC LIKASI</h2>
 <p>Session : <strong id="adminIdentity"></strong></p>
-<button class="action danger" onclick="logout()">Déconnexion</button>
+<button class="action danger" onclick="logout()">DÉCONNEXION</button>
 </div>
 
 <div class="card">
@@ -118,6 +144,7 @@ footer{text-align:center;padding:25px;color:#68756e;font-size:13px}
 <option>Annonce</option>
 </select>
 <button class="action" onclick="publishNews()">PUBLIER</button>
+<p id="newsMessage"></p>
 </div>
 
 <div class="card">
@@ -160,19 +187,17 @@ footer{text-align:center;padding:25px;color:#68756e;font-size:13px}
 </div>
 
 <div class="card">
-<h2>Fréquentation du site</h2>
-<p class="small">Les visiteurs sans compte sont enregistrés anonymement. Le nom est facultatif et ne peut être vérifié.</p>
+<h2>Visiteurs enregistrés</h2>
 <div id="visitorStats">Chargement...</div>
+<div id="visitorList"></div>
 </div>
 
 <div class="card">
 <h2>Historique des visites</h2>
-<div id="visitorList">Chargement...</div>
+<div id="visitHistory">Chargement...</div>
 </div>
-
 </div>
 </section>
-
 </main>
 
 <footer>
@@ -180,6 +205,7 @@ FLUKI GC LIKASI<br>
 Actualités, productions, divers<br>
 Héritage du Saint-Esprit
 </footer>
+</div>
 
 <script type="module">
 import {initializeApp} from
@@ -195,27 +221,25 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 const firebaseConfig={
- apiKey:"AIzaSyAhhWntamHg9pkroRhZlv8Fw8ZY_0_Nnsk",
- authDomain:"fluki-groupe.firebaseapp.com",
- databaseURL:"https://fluki-groupe-default-rtdb.firebaseio.com",
- projectId:"fluki-groupe",
- storageBucket:"fluki-groupe.firebasestorage.app",
- messagingSenderId:"998777967564",
- appId:"1:998777967564:web:d5f5bf4f44c1c1bae04369"
+ apiKey:"AIzaSyBLZ9M5KDe_JaQ-YTWZHphF4aoicQMOn0Q",
+ authDomain:"fluki-gc-likasi-b848d.firebaseapp.com",
+ databaseURL:"https://fluki-gc-likasi-b848d-default-rtdb.firebaseio.com",
+ projectId:"fluki-gc-likasi-b848d",
+ storageBucket:"fluki-gc-likasi-b848d.firebasestorage.app",
+ messagingSenderId:"230734102249",
+ appId:"1:230734102249:web:b5a75cae980852376a3a78"
 };
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getDatabase(app);
-
 const ADMIN_EMAIL="dtjonathan790@gmail.com";
+
 let isAdmin=false;
 let activitiesCache={};
-
-window.showPage=function(id){
- document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
-};
+let currentVisitor=null;
+let listenersStarted=false;
+let lastPageLogged="";
 
 function safe(value){
  const d=document.createElement("div");
@@ -223,35 +247,138 @@ function safe(value){
  return d.innerHTML;
 }
 
-function dateText(v){
- if(!v)return "";
- return safe(v);
+function dateText(v){return safe(v||"");}
+
+function showMessage(id,message){
+ document.getElementById(id).textContent=message;
 }
 
-// Connexion automatique anonyme pour les visiteurs
+window.showPage=function(id){
+ document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ if(currentVisitor&&!isAdmin)logVisit(id);
+};
+
+function listen(path,callback){
+ onValue(ref(db,path),snapshot=>{
+  callback(snapshot.val()||{});
+ },error=>console.error("Lecture Firebase:",error));
+}
+
+// Authentification
 onAuthStateChanged(auth,async user=>{
  if(!user){
-  try{await signInAnonymously(auth)}catch(e){
+  try{await signInAnonymously(auth);}
+  catch(e){
    console.error(e);
+   document.getElementById("visitorGate").classList.remove("hidden");
+   showMessage("visitorMessage","Connexion impossible : "+e.message);
   }
   return;
  }
 
- isAdmin=!user.isAnonymous && user.email?.toLowerCase()===ADMIN_EMAIL;
-
- document.getElementById("loginCard").classList.toggle("hidden",isAdmin);
- document.getElementById("adminPanel").classList.toggle("hidden",!isAdmin);
+ isAdmin=!user.isAnonymous &&
+ user.email?.toLowerCase()===ADMIN_EMAIL;
 
  if(isAdmin){
+  currentVisitor=null;
+  document.getElementById("visitorGate").classList.add("hidden");
+  document.getElementById("siteContent").classList.remove("hidden");
+  document.getElementById("loginCard").classList.add("hidden");
+  document.getElementById("adminPanel").classList.remove("hidden");
   document.getElementById("adminIdentity").textContent=user.email;
+  startPublicListeners();
   loadAdminData();
+  return;
  }
+
+ document.getElementById("loginCard").classList.remove("hidden");
+ document.getElementById("adminPanel").classList.add("hidden");
+ await checkVisitor(user);
 });
 
+async function checkVisitor(user){
+ try{
+  const snap=await get(ref(db,"site/visitors/"+user.uid));
+  if(snap.exists()){
+   currentVisitor=snap.val();
+   document.getElementById("visitorGate").classList.add("hidden");
+   document.getElementById("siteContent").classList.remove("hidden");
+   startPublicListeners();
+   logVisit("accueil");
+  }else{
+   document.getElementById("siteContent").classList.add("hidden");
+   document.getElementById("visitorGate").classList.remove("hidden");
+  }
+ }catch(e){
+  console.error(e);
+  showMessage("visitorMessage","Impossible de vérifier votre identité. Vérifiez les règles Firebase.");
+ }
+}
+
+// Enregistrement de l'identité du visiteur
+window.registerVisitor=async function(){
+ const user=auth.currentUser;
+ if(!user||user.isAnonymous===false&&user.email)return;
+
+ const name=document.getElementById("visitorName").value.trim();
+ const func=document.getElementById("visitorFunction").value.trim();
+ const partition=document.getElementById("visitorPartition").value;
+ const msg=document.getElementById("visitorMessage");
+
+ if(!name||!func||!partition){
+  msg.textContent="Veuillez remplir tous les champs.";
+  return;
+ }
+
+ const profile={
+  name,
+  function:func,
+  partition,
+  uid:user.uid,
+  registeredAt:Date.now()
+ };
+
+ try{
+  await set(ref(db,"site/visitors/"+user.uid),profile);
+  currentVisitor=profile;
+  document.getElementById("visitorGate").classList.add("hidden");
+  document.getElementById("siteContent").classList.remove("hidden");
+  startPublicListeners();
+  logVisit("accueil");
+ }catch(e){
+  msg.textContent="Erreur d'enregistrement : "+e.message;
+ }
+};
+
+// Historique nominatif des pages visitées
+async function logVisit(page){
+ const user=auth.currentUser;
+ if(!user||user.isAnonymous===false||!currentVisitor)return;
+
+ const sessionKey="fluki_page_"+page;
+ if(lastPageLogged===page&&sessionStorage.getItem(sessionKey))return;
+
+ try{
+  await set(push(ref(db,"site/visits/"+user.uid)),{
+   name:currentVisitor.name,
+   function:currentVisitor.function,
+   partition:currentVisitor.partition,
+   page,
+   timestamp:Date.now(),
+   date:new Date().toLocaleString("fr-FR")
+  });
+  sessionStorage.setItem(sessionKey,"1");
+  lastPageLogged=page;
+ }catch(e){console.error("Visite non enregistrée",e);}
+}
+
+// Connexion administrateur
 window.login=async function(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
  const msg=document.getElementById("loginMessage");
+
  if(email.toLowerCase()!==ADMIN_EMAIL){
   msg.textContent="Compte administrateur non autorisé.";
   return;
@@ -259,25 +386,20 @@ window.login=async function(){
  try{
   await signInWithEmailAndPassword(auth,email,password);
   msg.textContent="Connexion réussie.";
- }catch(e){
-  msg.textContent="Erreur de connexion : "+e.message;
- }
+ }catch(e){msg.textContent="Erreur : "+e.message;}
 };
 
 window.logout=async function(){
- await signOut(auth);
- showPage("accueil");
+ try{
+  await signOut(auth);
+  showPage("accueil");
+ }catch(e){alert(e.message);}
 };
 
-function listen(path,callback){
- onValue(ref(db,path),snapshot=>{
-  callback(snapshot.val()||{});
- },error=>console.error(error));
-}
-
-// Actualités
+// Actualités publiques
 function renderNews(data,target){
- const entries=Object.entries(data).reverse();
+ const entries=Object.entries(data).sort((a,b)=>
+ (b[1].createdAt||0)-(a[1].createdAt||0));
  const html=entries.map(([id,n])=>`
  <div class="item">
  <span class="tag">${safe(n.category)}</span>
@@ -285,48 +407,75 @@ function renderNews(data,target){
  <p>${safe(n.text)}</p>
  <div class="small">${dateText(n.date)}</div>
  </div>`).join("");
- document.getElementById(target).innerHTML=html||"Aucune publication pour le moment.";
+ document.getElementById(target).innerHTML=
+ html||"Aucune publication pour le moment.";
 }
 
-listen("site/news",data=>{
- renderNews(data,"newsList");
- renderNews(Object.fromEntries(Object.entries(data).slice(-3).reverse()),"homeNews");
-});
+function startPublicListeners(){
+ if(listenersStarted)return;
+ listenersStarted=true;
 
+ listen("site/news",data=>{
+  renderNews(data,"newsList");
+  const last=Object.fromEntries(
+   Object.entries(data)
+   .sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0))
+   .slice(0,3)
+  );
+  renderNews(last,"homeNews");
+ });
+
+ listen("site/publicActivities",data=>{
+  const entries=Object.entries(data).sort((a,b)=>
+   (b[1].createdAt||0)-(a[1].createdAt||0));
+
+  const productions=entries.filter(([id,a])=>
+   ["Concert","Culte"].includes(a.type));
+
+  document.getElementById("productionList").innerHTML=
+   productions.map(([id,a])=>`
+   <div class="item">
+   <h3>${safe(a.title)}</h3>
+   <span class="tag">${safe(a.type)}</span>
+   <p>${safe(a.description)}</p>
+   <p class="small">${dateText(a.date)}</p>
+   </div>`).join("")||"Aucune production publiée.";
+
+  document.getElementById("activityList").innerHTML=
+   entries.map(([id,a])=>`
+   <div class="item">
+   <h3>${safe(a.title)}</h3>
+   <span class="tag">${safe(a.type)}</span>
+   <p>${safe(a.description)}</p>
+   <p class="small">${dateText(a.date)}</p>
+   </div>`).join("")||"Aucune activité enregistrée.";
+ });
+}
+
+// Publication
 window.publishNews=async function(){
  if(!isAdmin)return;
  const title=document.getElementById("newsTitle").value.trim();
  const text=document.getElementById("newsText").value.trim();
  const category=document.getElementById("newsCategory").value;
- if(!title||!text){alert("Remplis le titre et le contenu.");return;}
- await set(push(ref(db,"site/news")),{title,text,category,date:new Date().toLocaleString("fr-FR")});
- document.getElementById("newsTitle").value="";
- document.getElementById("newsText").value="";
- alert("Actualité publiée.");
+
+ if(!title||!text){
+  showMessage("newsMessage","Remplis le titre et le contenu.");
+  return;
+ }
+
+ try{
+  await set(push(ref(db,"site/news")),{
+   title,text,category,
+   date:new Date().toLocaleString("fr-FR"),
+   createdAt:Date.now(),
+   createdBy:ADMIN_EMAIL
+  });
+  document.getElementById("newsTitle").value="";
+  document.getElementById("newsText").value="";
+  showMessage("newsMessage","Publication enregistrée.");
+ }catch(e){showMessage("newsMessage","Erreur : "+e.message);}
 };
-
-// Productions
-listen("site/activities",data=>{
- activitiesCache=data;
- const entries=Object.entries(data).reverse();
- const productions=entries.filter(([id,a])=>
- ["Concert","Culte"].includes(a.type));
- document.getElementById("productionList").innerHTML=
- productions.map(([id,a])=>`
- <div class="item"><h3>${safe(a.title)}</h3>
- <span class="tag">${safe(a.type)}</span>
- <p>${safe(a.description)}</p>
- <p class="small">${dateText(a.date)}</p></div>`).join("")||"Aucune production publiée.";
-
- document.getElementById("activityList").innerHTML=
- entries.map(([id,a])=>`
- <div class="item"><h3>${safe(a.title)}</h3>
- <span class="tag">${safe(a.type)}</span>
- <p>${safe(a.description)}</p>
- <p class="small">${dateText(a.date)}</p></div>`).join("")||"Aucune activité enregistrée.";
-
- if(isAdmin)renderRegisters(data);
-});
 
 // Membres permanents
 window.saveMembers=async function(){
@@ -335,12 +484,15 @@ window.saveMembers=async function(){
  const names=document.getElementById("memberNames").value
  .split("\n").map(x=>x.trim()).filter(Boolean);
  const unique=[...new Set(names)];
- await set(ref(db,"site/members/"+partition),unique);
- document.getElementById("memberMessage").textContent=
- unique.length+" membres enregistrés pour "+partition+".";
+
+ try{
+  await set(ref(db,"site/members/"+partition),unique);
+  showMessage("memberMessage",
+   unique.length+" membres enregistrés pour "+partition+".");
+ }catch(e){showMessage("memberMessage","Erreur : "+e.message);}
 };
 
-// Création automatique d'un registre
+// Création activité et registre
 window.createActivity=async function(){
  if(!isAdmin)return;
  const title=document.getElementById("activityTitle").value.trim();
@@ -348,7 +500,11 @@ window.createActivity=async function(){
  const date=document.getElementById("activityDate").value;
  const description=document.getElementById("activityDescription").value.trim();
  const msg=document.getElementById("activityMessage");
- if(!title||!date){msg.textContent="Indique le titre et la date.";return;}
+
+ if(!title||!date){
+  msg.textContent="Indique le titre et la date.";
+  return;
+ }
 
  try{
   const membersSnap=await get(ref(db,"site/members"));
@@ -358,31 +514,83 @@ window.createActivity=async function(){
   for(const [partition,names] of Object.entries(members)){
    register[partition]={};
    (Array.isArray(names)?names:Object.values(names)).forEach((name,i)=>{
-    const key="m"+i;
-    register[partition][key]={name,attendance:"absent"};
+    register[partition]["m"+i]={
+     name,attendance:"absent"
+    };
    });
   }
 
   const activityRef=push(ref(db,"site/activities"));
+  const id=activityRef.key;
+  const createdAt=Date.now();
+
+  const publicData={
+   title,type,date,description,createdAt,
+   createdBy:ADMIN_EMAIL
+  };
+
+  await set(ref(db,"site/publicActivities/"+id),publicData);
   await set(activityRef,{
-   title,type,date,description,
-   createdAt:Date.now(),
-   createdBy:ADMIN_EMAIL,
+   ...publicData,
    register
   });
 
   document.getElementById("activityTitle").value="";
   document.getElementById("activityDescription").value="";
-  msg.textContent="Activité et registre créés avec "+Object.values(members).reduce((n,x)=>n+(Array.isArray(x)?x.length:Object.keys(x).length),0)+" membres.";
- }catch(e){
-  msg.textContent="Erreur : "+e.message;
- }
+  msg.textContent="Activité et registre créés avec "+
+   Object.values(members).reduce((n,x)=>
+   n+(Array.isArray(x)?x.length:Object.keys(x).length),0)+
+   " membres.";
+ }catch(e){msg.textContent="Erreur : "+e.message;}
 };
 
-// Registres et pourcentages
+// Registres privés
+function loadAdminData(){
+ listen("site/activities",data=>{
+  activitiesCache=data;
+  renderRegisters(data);
+ });
+
+ listen("site/visitors",data=>{
+  const entries=Object.entries(data);
+  document.getElementById("visitorStats").innerHTML=
+   "<h3>"+entries.length+" visiteurs enregistrés</h3>";
+
+  document.getElementById("visitorList").innerHTML=
+   entries.map(([uid,v])=>`
+   <div class="item">
+   <strong>${safe(v.name)}</strong>
+   <p>${safe(v.function)} – ${safe(v.partition)}</p>
+   <span class="small">Inscription : ${
+    v.registeredAt?new Date(v.registeredAt).toLocaleString("fr-FR"):""
+   }</span>
+   </div>`).join("")||"Aucun visiteur.";
+ });
+
+ listen("site/visits",data=>{
+  let entries=[];
+  Object.entries(data).forEach(([uid,visits])=>{
+   Object.values(visits||{}).forEach(v=>entries.push(v));
+  });
+  entries.sort((a,b)=>(b.timestamp||0)-(a.timestamp||0));
+
+  document.getElementById("visitHistory").innerHTML=
+   entries.slice(0,100).map(v=>`
+   <div class="item">
+   <strong>${safe(v.name)}</strong>
+   <p>${safe(v.function)} – ${safe(v.partition)}</p>
+   <p>Page consultée : ${safe(v.page)}</p>
+   <span class="small">${safe(v.date)}</span>
+   </div>`).join("")||"Aucune visite enregistrée.";
+ });
+}
+
 function renderRegisters(data){
- const entries=Object.entries(data).reverse();
- document.getElementById("registerList").innerHTML=entries.map(([id,a])=>{
+ const entries=Object.entries(data).sort((a,b)=>
+ (b[1].createdAt||0)-(a[1].createdAt||0));
+
+ document.getElementById("registerList").innerHTML=
+ entries.map(([id,a])=>{
   let total=0,present=0;
   Object.values(a.register||{}).forEach(part=>{
    Object.values(part||{}).forEach(m=>{
@@ -391,6 +599,7 @@ function renderRegisters(data){
    });
   });
   const pct=total?Math.round(present/total*100):0;
+
   return `<div class="item">
   <h3>${safe(a.title)}</h3>
   <p>${safe(a.type)} – ${dateText(a.date)}</p>
@@ -403,78 +612,55 @@ function renderRegisters(data){
 window.openRegister=function(id){
  const a=activitiesCache[id];
  if(!a||!isAdmin)return;
+
  let html=`<h3>${safe(a.title)}</h3>`;
+
  for(const [partition,members] of Object.entries(a.register||{})){
   html+=`<h3>${safe(partition)}</h3>`;
   for(const [key,m] of Object.entries(members)){
-   html+=`<div class="item">${safe(m.name)}
-   <select id="att_${safe(id)}_${safe(partition)}_${safe(key)}">
+   const selectId="att_"+id+"_"+partition+"_"+key;
+   html+=`<div class="item">
+   ${safe(m.name)}
+   <select id="${safe(selectId)}">
    <option value="absent" ${m.attendance==="absent"?"selected":""}>Absent</option>
    <option value="present" ${m.attendance==="present"?"selected":""}>Présent</option>
    <option value="excused" ${m.attendance==="excused"?"selected":""}>Excusé</option>
    </select></div>`;
   }
  }
- html+=`<button class="action" onclick="saveRegister('${id}')">ENREGISTRER LES PRÉSENCES</button>`;
- const box=document.getElementById("registerList");
- box.innerHTML=html;
+
+ html+=`<button class="action" onclick="saveRegister('${id}')">ENREGISTRER LES PRÉSENCES</button>
+ <button class="action" onclick="renderRegisterList()">RETOUR</button>`;
+
+ document.getElementById("registerList").innerHTML=html;
+};
+
+window.renderRegisterList=function(){
+ renderRegisters(activitiesCache);
 };
 
 window.saveRegister=async function(id){
  if(!isAdmin)return;
  const a=activitiesCache[id];
  if(!a)return;
+
  const changes={};
  for(const [partition,members] of Object.entries(a.register||{})){
   for(const [key,m] of Object.entries(members)){
-   const select=document.getElementById(`att_${id}_${partition}_${key}`);
-   if(select)changes[`site/activities/${id}/register/${partition}/${key}/attendance`]=select.value;
+   const selectId="att_"+id+"_"+partition+"_"+key;
+   const select=document.getElementById(selectId);
+   if(select){
+    changes[`site/activities/${id}/register/${partition}/${key}/attendance`]=select.value;
+   }
   }
  }
+
  try{
   await update(ref(db),changes);
   alert("Présences enregistrées.");
  }catch(e){alert("Erreur : "+e.message);}
 };
 
-// Suivi des visiteurs sans compte
-async function trackVisit(){
- const user=auth.currentUser;
- if(!user)return;
- const sessionKey="flukiVisit_"+new Date().toISOString().slice(0,10);
- if(sessionStorage.getItem(sessionKey))return;
- const visitorId=localStorage.getItem("flukiVisitorId")||
- "visiteur_"+Math.random().toString(36).slice(2)+Date.now();
- localStorage.setItem("flukiVisitorId",visitorId);
- try{
-  await set(push(ref(db,"site/visits")),{
-   visitorId,
-   page:location.pathname,
-   date:new Date().toLocaleString("fr-FR"),
-   timestamp:Date.now()
-  });
-  sessionStorage.setItem(sessionKey,"1");
- }catch(e){console.error("Visite non enregistrée",e);}
-}
-
-onAuthStateChanged(auth,user=>{
- if(user)trackVisit();
-});
-
-function loadAdminData(){
- listen("site/visits",data=>{
-  const visits=Object.values(data);
-  const unique=new Set(visits.map(v=>v.visitorId)).size;
-  document.getElementById("visitorStats").innerHTML=
-  `<h3>${visits.length} visites enregistrées</h3>
-  <p>${unique} visiteurs identifiés par identifiant anonyme.</p>`;
-  document.getElementById("visitorList").innerHTML=
-  visits.slice(-50).reverse().map(v=>
-  `<div class="item"><strong>${safe(v.visitorId)}</strong>
-  <p>${safe(v.page)}</p><span class="small">${safe(v.date)}</span></div>`
-  ).join("")||"Aucune visite enregistrée.";
- });
-}
 </script>
 </body>
 </html>
