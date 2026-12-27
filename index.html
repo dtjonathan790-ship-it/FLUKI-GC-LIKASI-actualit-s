@@ -16,15 +16,12 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;background:#fff;box-shado
 nav button{border:0;background:white;padding:14px 12px;color:var(--green);font-weight:bold;cursor:pointer}
 nav button:hover{background:#e6eee9}
 main{max-width:1150px;margin:22px auto;padding:0 13px}
-section{display:none}
-section.active{display:block}
+section{display:none} section.active{display:block}
 .card{background:white;padding:19px;border-radius:12px;margin-bottom:17px;box-shadow:0 2px 10px #0000000c}
-h2,h3{color:var(--green)}
-h2{margin-top:0}
+h2,h3{color:var(--green)} h2{margin-top:0}
 input,select,textarea{width:100%;padding:12px;border:1px solid #ccd6d0;border-radius:7px;margin:7px 0 12px;font-size:15px}
 button.action{background:var(--green2);color:white;border:0;padding:12px 17px;border-radius:7px;font-weight:bold;cursor:pointer;margin:4px}
-button.danger{background:var(--red)}
-button:disabled{opacity:.5}
+button.danger{background:var(--red)} button:disabled{opacity:.5}
 .item{border-bottom:1px solid #e5eae6;padding:12px 0}
 .small{font-size:12px;color:#718078}
 .tag{display:inline-block;background:#e4eee7;color:var(--green);padding:5px 9px;border-radius:20px;font-size:12px}
@@ -45,155 +42,40 @@ footer{text-align:center;padding:25px;color:#68756e;font-size:13px}
 .stat strong{display:block;font-size:22px;color:var(--green);margin-top:5px}
 .good{color:#176b4d;font-weight:bold}.bad{color:#a63838;font-weight:bold}
 .table-note{font-size:12px;color:#68756e;margin-top:7px}
-@media(max-width:700px){
- .row{grid-template-columns:1fr}
- nav button{padding:12px 8px;font-size:12px}
- header h1{font-size:21px}
- .stats{grid-template-columns:repeat(2,minmax(110px,1fr))}
- .card{padding:14px}
-}
+@media(max-width:700px){.row{grid-template-columns:1fr}nav button{padding:12px 8px;font-size:12px}header h1{font-size:21px}.stats{grid-template-columns:repeat(2,minmax(110px,1fr))}.card{padding:14px}}
 </style>
 </head>
 <body>
+<header><h1>FLUKI GC LIKASI</h1><p>Actualités, productions, divers</p><p>Héritage du Saint-Esprit</p></header>
 
-<header>
-<h1>FLUKI GC LIKASI</h1>
-<p>Actualités, productions, divers</p>
-<p>Héritage du Saint-Esprit</p>
-</header>
-
-<div id="visitorGate" class="hidden">
-<div class="card">
-<h2>Identification du visiteur</h2>
-<p>Bienvenue sur la plateforme du FLUKI Groupe Central de Likasi.</p>
+<div id="visitorGate" class="hidden"><div class="card">
+<h2>Identification du visiteur</h2><p>Bienvenue sur la plateforme du FLUKI Groupe Central de Likasi.</p>
 <p>Veuillez renseigner votre identité pour accéder aux informations.</p>
 <input id="visitorName" placeholder="Nom et postnom">
 <input id="visitorFunction" placeholder="Fonction au sein du FLUKI">
-<select id="visitorPartition">
-<option value="">Choisir une partition</option>
-<option>FLÛTE 1</option><option>FLÛTE 2</option><option>FLÛTE 3</option>
-<option>FLÛTE 4</option><option>BATTERIE</option><option>Autre</option>
-</select>
-<button class="action" onclick="registerVisitor()">VALIDER MON IDENTITÉ</button>
-<p id="visitorMessage"></p>
-</div>
-</div>
+<select id="visitorPartition"><option value="">Choisir une partition</option><option>FLÛTE 1</option><option>FLÛTE 2</option><option>FLÛTE 3</option><option>FLÛTE 4</option><option>BATTERIE</option><option>Autre</option></select>
+<button class="action" onclick="registerVisitor()">VALIDER MON IDENTITÉ</button><p id="visitorMessage"></p>
+</div></div>
 
 <div id="siteContent" class="hidden">
-<nav>
-<button onclick="showPage('accueil')">Accueil</button>
-<button onclick="showPage('actualites')">Actualités</button>
-<button onclick="showPage('productions')">Productions</button>
-<button onclick="showPage('activites')">Activités</button>
-<button onclick="showPage('admin')">Administration</button>
-</nav>
-
+<nav><button onclick="showPage('accueil')">Accueil</button><button onclick="showPage('actualites')">Actualités</button><button onclick="showPage('productions')">Productions</button><button onclick="showPage('activites')">Activités</button><button onclick="showPage('admin')">Administration</button></nav>
 <main>
-<section id="accueil" class="active">
-<div class="card">
-<h2>Bienvenue au FLUKI GC LIKASI</h2>
-<p>Bienvenue sur la plateforme d'information du Groupe Central de Likasi.</p>
-<p>Retrouvez ici nos actualités, productions musicales, activités et événements.</p>
-</div>
-<div class="card"><h2>Dernières actualités</h2><div id="homeNews">Chargement...</div></div>
-</section>
-
-<section id="actualites">
-<div class="card"><h2>Actualités du Groupe Central</h2><div id="newsList">Chargement...</div></div>
-</section>
-
-<section id="productions">
-<div class="card"><h2>Nos productions</h2><div id="productionList">Chargement...</div></div>
-</section>
-
-<section id="activites">
-<div class="card"><h2>Activités du Groupe Central</h2><div id="activityList">Chargement...</div></div>
-</section>
-
+<section id="accueil" class="active"><div class="card"><h2>Bienvenue au FLUKI GC LIKASI</h2><p>Bienvenue sur la plateforme d'information du Groupe Central de Likasi.</p><p>Retrouvez ici nos actualités, productions musicales, activités et événements.</p></div><div class="card"><h2>Dernières actualités</h2><div id="homeNews">Chargement...</div></div></section>
+<section id="actualites"><div class="card"><h2>Actualités du Groupe Central</h2><div id="newsList">Chargement...</div></div></section>
+<section id="productions"><div class="card"><h2>Nos productions</h2><div id="productionList">Chargement...</div></div></section>
+<section id="activites"><div class="card"><h2>Activités du Groupe Central</h2><div id="activityList">Chargement...</div></div></section>
 <section id="admin">
-<div class="card" id="loginCard">
-<h2>Espace administratif</h2>
-<p class="small">Accès réservé à l'administrateur.</p>
-<input id="email" type="email" placeholder="Adresse e-mail">
-<input id="password" type="password" placeholder="Mot de passe">
-<button class="action" onclick="login()">SE CONNECTER</button>
-<p id="loginMessage"></p>
-</div>
-
+<div class="card" id="loginCard"><h2>Espace administratif</h2><p class="small">Accès réservé à l'administrateur.</p><input id="email" type="email" placeholder="Adresse e-mail"><input id="password" type="password" placeholder="Mot de passe"><button class="action" onclick="login()">SE CONNECTER</button><p id="loginMessage"></p></div>
 <div id="adminPanel" class="hidden">
-<div class="card">
-<h2>Administration FLUKI GC LIKASI</h2>
-<p>Session : <strong id="adminIdentity"></strong></p>
-<button class="action danger" onclick="logout()">DÉCONNEXION</button>
-</div>
-
-<div class="card">
-<h2>Publier une actualité</h2>
-<input id="newsTitle" placeholder="Titre de l'actualité">
-<textarea id="newsText" rows="4" placeholder="Contenu de l'actualité"></textarea>
-<select id="newsCategory"><option>Actualité</option><option>Production</option><option>Annonce</option></select>
-<button class="action" onclick="publishNews()">PUBLIER</button>
-<p id="newsMessage"></p>
-</div>
-
-<div class="card">
-<h2>Gestion des membres</h2>
-<p>Enregistre les noms permanents des flûtistes par partition. Ils seront repris automatiquement dans les nouveaux registres.</p>
-<select id="partition">
-<option>FLÛTE 1</option><option>FLÛTE 2</option><option>FLÛTE 3</option><option>FLÛTE 4</option><option>BATTERIE</option>
-</select>
-<textarea id="memberNames" rows="7" placeholder="Un nom par ligne"></textarea>
-<button class="action" onclick="saveMembers()">ENREGISTRER LES MEMBRES</button>
-<p id="memberMessage"></p>
-</div>
-
-<div class="card">
-<h2>Créer une nouvelle activité et son registre</h2>
-<input id="activityTitle" placeholder="Nom de l'activité">
-<div class="row">
-<select id="activityType">
-<option>Répétition</option><option>Concert</option><option>Culte</option><option>Réunion</option><option>Formation</option><option>Autre activité</option>
-</select>
-<input id="activityDate" type="date">
-</div>
-<textarea id="activityDescription" rows="3" placeholder="Description de l'activité"></textarea>
-<button class="action" onclick="createActivity()">CRÉER LE REGISTRE AUTOMATIQUEMENT</button>
-<p id="activityMessage"></p>
-</div>
-
-<div class="card">
-<h2>Registres des activités</h2>
-<div id="registerList">Chargement...</div>
-</div>
-
-<div class="card">
-<h2>Évaluation générale cumulative</h2>
-<p>Le classement rassemble les répétitions et toutes les activités disposant d'un registre. Présent et retard comptent comme participation. Absent et excusé ne comptent pas comme présence.</p>
-<div class="row">
-<select id="evaluationPartition" onchange="renderGeneralEvaluation()">
-<option value="TOUS">Toutes les partitions</option>
-<option>FLÛTE 1</option><option>FLÛTE 2</option><option>FLÛTE 3</option><option>FLÛTE 4</option><option>BATTERIE</option>
-</select>
-<select id="evaluationSort" onchange="renderGeneralEvaluation()">
-<option value="desc">Meilleur taux au plus faible</option>
-<option value="asc">Plus faible taux au meilleur</option>
-<option value="name">Ordre alphabétique</option>
-</select>
-</div>
-<div id="evaluationStats" class="stats"></div>
-<div id="generalEvaluation">Chargement de l'évaluation...</div>
-<p class="table-note">Admissible : taux de participation égal ou supérieur à 75 %. Le taux est calculé sur les séances où le membre figure dans le registre.</p>
-</div>
-
-<div class="card">
-<h2>Visiteurs enregistrés</h2>
-<div id="visitorStats">Chargement...</div><div id="visitorList"></div>
-</div>
-<div class="card"><h2>Historique des visites</h2><div id="visitHistory">Chargement...</div></div>
-</div>
-</section>
+<div class="card"><h2>Administration FLUKI GC LIKASI</h2><p>Session : <strong id="adminIdentity"></strong></p><button class="action danger" onclick="logout()">DÉCONNEXION</button></div>
+<div class="card"><h2>Publier une actualité</h2><input id="newsTitle" placeholder="Titre de l'actualité"><textarea id="newsText" rows="4" placeholder="Contenu de l'actualité"></textarea><select id="newsCategory"><option>Actualité</option><option>Production</option><option>Annonce</option></select><button class="action" onclick="publishNews()">PUBLIER</button><p id="newsMessage"></p></div>
+<div class="card"><h2>Gestion des membres</h2><p>Enregistre les noms permanents des flûtistes par partition. Ils seront repris automatiquement dans les nouveaux registres.</p><select id="partition"><option>FLÛTE 1</option><option>FLÛTE 2</option><option>FLÛTE 3</option><option>FLÛTE 4</option><option>BATTERIE</option></select><textarea id="memberNames" rows="7" placeholder="Un nom par ligne"></textarea><button class="action" onclick="saveMembers()">ENREGISTRER LES MEMBRES</button><p id="memberMessage"></p></div>
+<div class="card"><h2>Créer une nouvelle activité et son registre</h2><input id="activityTitle" placeholder="Nom de l'activité"><div class="row"><select id="activityType"><option>Répétition</option><option>Concert</option><option>Culte</option><option>Réunion</option><option>Formation</option><option>Autre activité</option></select><input id="activityDate" type="date"></div><textarea id="activityDescription" rows="3" placeholder="Description de l'activité"></textarea><button class="action" onclick="createActivity()">CRÉER L'ACTIVITÉ ET LA PREMIÈRE SÉANCE</button><p id="activityMessage"></p></div>
+<div class="card"><h2>Activités et registres des séances</h2><p class="table-note">Chaque activité commence avec une première séance. Tu peux ajouter autant de séances que nécessaire. L'évaluation cumulative utilise toutes les séances enregistrées.</p><div id="registerList">Chargement...</div></div>
+<div class="card"><h2>Évaluation générale cumulative</h2><p>Le classement rassemble toutes les séances de toutes les activités disposant d'un registre. Présent et retard comptent comme participation. Absent et excusé ne comptent pas comme présence.</p><div class="row"><select id="evaluationPartition" onchange="renderGeneralEvaluation()"><option value="TOUS">Toutes les partitions</option><option>FLÛTE 1</option><option>FLÛTE 2</option><option>FLÛTE 3</option><option>FLÛTE 4</option><option>BATTERIE</option></select><select id="evaluationSort" onchange="renderGeneralEvaluation()"><option value="desc">Meilleur taux au plus faible</option><option value="asc">Plus faible taux au meilleur</option><option value="name">Ordre alphabétique</option></select></div><div id="evaluationStats" class="stats"></div><div id="generalEvaluation">Chargement de l'évaluation...</div><p class="table-note">Admissible : taux de participation égal ou supérieur à 75 %. Le taux est calculé sur les séances où le membre figure dans le registre.</p></div>
+<div class="card"><h2>Visiteurs enregistrés</h2><div id="visitorStats">Chargement...</div><div id="visitorList"></div></div><div class="card"><h2>Historique des visites</h2><div id="visitHistory">Chargement...</div></div>
+</div></section>
 </main>
-
 <footer>FLUKI GC LIKASI<br>Actualités, productions, divers<br>Héritage du Saint-Esprit</footer>
 </div>
 
@@ -211,31 +93,14 @@ const firebaseConfig={
  messagingSenderId:"230734102249",
  appId:"1:230734102249:web:b5a75cae980852376a3a78"
 };
-
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getDatabase(app);
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app);
 const ADMIN_EMAIL="dtjonathan790@gmail.com";
+let isAdmin=false,activitiesCache={},currentVisitor=null,listenersStarted=false,lastPageLogged="";
 
-let isAdmin=false;
-let activitiesCache={};
-let currentVisitor=null;
-let listenersStarted=false;
-let lastPageLogged="";
-
-function safe(value){
- const d=document.createElement("div");
- d.textContent=value??"";
- return d.innerHTML;
-}
+function safe(value){const d=document.createElement("div");d.textContent=value??"";return d.innerHTML;}
 function dateText(v){return safe(v||"");}
-function showMessage(id,message){
- const el=document.getElementById(id);
- if(el)el.textContent=message;
-}
-function listen(path,callback){
- onValue(ref(db,path),snapshot=>callback(snapshot.val()||{}),error=>console.error("Lecture Firebase:",error));
-}
+function showMessage(id,message){const el=document.getElementById(id);if(el)el.textContent=message;}
+function listen(path,callback){onValue(ref(db,path),snapshot=>callback(snapshot.val()||{}),error=>console.error("Lecture Firebase:",error));}
 
 window.showPage=function(id){
  document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
@@ -244,321 +109,204 @@ window.showPage=function(id){
 };
 
 onAuthStateChanged(auth,async user=>{
- if(!user){
-  try{await signInAnonymously(auth);}
-  catch(e){
-   console.error(e);
-   document.getElementById("visitorGate").classList.remove("hidden");
-   showMessage("visitorMessage","Connexion impossible : "+e.message);
-  }
-  return;
- }
+ if(!user){try{await signInAnonymously(auth);}catch(e){console.error(e);document.getElementById("visitorGate").classList.remove("hidden");showMessage("visitorMessage","Connexion impossible : "+e.message);}return;}
  isAdmin=!user.isAnonymous&&user.email?.toLowerCase()===ADMIN_EMAIL;
  if(isAdmin){
-  currentVisitor=null;
-  document.getElementById("visitorGate").classList.add("hidden");
-  document.getElementById("siteContent").classList.remove("hidden");
-  document.getElementById("loginCard").classList.add("hidden");
-  document.getElementById("adminPanel").classList.remove("hidden");
-  document.getElementById("adminIdentity").textContent=user.email;
-  startPublicListeners();
-  loadAdminData();
-  return;
+  currentVisitor=null;document.getElementById("visitorGate").classList.add("hidden");document.getElementById("siteContent").classList.remove("hidden");
+  document.getElementById("loginCard").classList.add("hidden");document.getElementById("adminPanel").classList.remove("hidden");
+  document.getElementById("adminIdentity").textContent=user.email;startPublicListeners();loadAdminData();return;
  }
- document.getElementById("loginCard").classList.remove("hidden");
- document.getElementById("adminPanel").classList.add("hidden");
- await checkVisitor(user);
+ document.getElementById("loginCard").classList.remove("hidden");document.getElementById("adminPanel").classList.add("hidden");await checkVisitor(user);
 });
 
 async function checkVisitor(user){
- try{
-  const snap=await get(ref(db,"site/visitors/"+user.uid));
-  if(snap.exists()){
-   currentVisitor=snap.val();
-   document.getElementById("visitorGate").classList.add("hidden");
-   document.getElementById("siteContent").classList.remove("hidden");
-   startPublicListeners();
-   logVisit("accueil");
-  }else{
-   document.getElementById("siteContent").classList.add("hidden");
-   document.getElementById("visitorGate").classList.remove("hidden");
-  }
- }catch(e){
-  console.error(e);
-  showMessage("visitorMessage","Impossible de vérifier votre identité. Vérifiez les règles Firebase.");
- }
+ try{const snap=await get(ref(db,"site/visitors/"+user.uid));
+  if(snap.exists()){currentVisitor=snap.val();document.getElementById("visitorGate").classList.add("hidden");document.getElementById("siteContent").classList.remove("hidden");startPublicListeners();logVisit("accueil");}
+  else{document.getElementById("siteContent").classList.add("hidden");document.getElementById("visitorGate").classList.remove("hidden");}
+ }catch(e){console.error(e);showMessage("visitorMessage","Impossible de vérifier votre identité. Vérifiez les règles Firebase.");}
 }
-
 window.registerVisitor=async function(){
- const user=auth.currentUser;
- if(!user||(!user.isAnonymous&&user.email))return;
- const name=document.getElementById("visitorName").value.trim();
- const func=document.getElementById("visitorFunction").value.trim();
- const partition=document.getElementById("visitorPartition").value;
- const msg=document.getElementById("visitorMessage");
+ const user=auth.currentUser;if(!user||(!user.isAnonymous&&user.email))return;
+ const name=document.getElementById("visitorName").value.trim(),func=document.getElementById("visitorFunction").value.trim(),partition=document.getElementById("visitorPartition").value,msg=document.getElementById("visitorMessage");
  if(!name||!func||!partition){msg.textContent="Veuillez remplir tous les champs.";return;}
  const profile={name,function:func,partition,uid:user.uid,registeredAt:Date.now()};
- try{
-  await set(ref(db,"site/visitors/"+user.uid),profile);
-  currentVisitor=profile;
-  document.getElementById("visitorGate").classList.add("hidden");
-  document.getElementById("siteContent").classList.remove("hidden");
-  startPublicListeners();
-  logVisit("accueil");
- }catch(e){msg.textContent="Erreur d'enregistrement : "+e.message;}
+ try{await set(ref(db,"site/visitors/"+user.uid),profile);currentVisitor=profile;document.getElementById("visitorGate").classList.add("hidden");document.getElementById("siteContent").classList.remove("hidden");startPublicListeners();logVisit("accueil");}
+ catch(e){msg.textContent="Erreur d'enregistrement : "+e.message;}
 };
-
 async function logVisit(page){
- const user=auth.currentUser;
- if(!user||!user.isAnonymous||!currentVisitor)return;
- const sessionKey="fluki_page_"+page;
- if(lastPageLogged===page&&sessionStorage.getItem(sessionKey))return;
- try{
-  await set(push(ref(db,"site/visits/"+user.uid)),{
-   name:currentVisitor.name,function:currentVisitor.function,partition:currentVisitor.partition,
-   page,timestamp:Date.now(),date:new Date().toLocaleString("fr-FR")
-  });
-  sessionStorage.setItem(sessionKey,"1");
-  lastPageLogged=page;
- }catch(e){console.error("Visite non enregistrée",e);}
+ const user=auth.currentUser;if(!user||!user.isAnonymous||!currentVisitor)return;
+ const sessionKey="fluki_page_"+page;if(lastPageLogged===page&&sessionStorage.getItem(sessionKey))return;
+ try{await set(push(ref(db,"site/visits/"+user.uid)),{name:currentVisitor.name,function:currentVisitor.function,partition:currentVisitor.partition,page,timestamp:Date.now(),date:new Date().toLocaleString("fr-FR")});sessionStorage.setItem(sessionKey,"1");lastPageLogged=page;}
+ catch(e){console.error("Visite non enregistrée",e);}
 }
-
 window.login=async function(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- const msg=document.getElementById("loginMessage");
+ const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value,msg=document.getElementById("loginMessage");
  if(email.toLowerCase()!==ADMIN_EMAIL){msg.textContent="Compte administrateur non autorisé.";return;}
- try{await signInWithEmailAndPassword(auth,email,password);msg.textContent="Connexion réussie.";}
- catch(e){msg.textContent="Erreur : "+e.message;}
+ try{await signInWithEmailAndPassword(auth,email,password);msg.textContent="Connexion réussie.";}catch(e){msg.textContent="Erreur : "+e.message;}
 };
-window.logout=async function(){
- try{await signOut(auth);showPage("accueil");}
- catch(e){alert(e.message);}
-};
+window.logout=async function(){try{await signOut(auth);showPage("accueil");}catch(e){alert(e.message);}};
 
 function renderNews(data,target){
  const entries=Object.entries(data).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
- const html=entries.map(([id,n])=>`
- <div class="item"><span class="tag">${safe(n.category)}</span><h3>${safe(n.title)}</h3>
- <p>${safe(n.text)}</p><div class="small">${dateText(n.date)}</div></div>`).join("");
+ const html=entries.map(([id,n])=>`<div class="item"><span class="tag">${safe(n.category)}</span><h3>${safe(n.title)}</h3><p>${safe(n.text)}</p><div class="small">${dateText(n.date)}</div></div>`).join("");
  document.getElementById(target).innerHTML=html||"Aucune publication pour le moment.";
 }
-
 function startPublicListeners(){
- if(listenersStarted)return;
- listenersStarted=true;
- listen("site/news",data=>{
-  renderNews(data,"newsList");
-  const last=Object.fromEntries(Object.entries(data).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0)).slice(0,3));
-  renderNews(last,"homeNews");
- });
+ if(listenersStarted)return;listenersStarted=true;
+ listen("site/news",data=>{renderNews(data,"newsList");const last=Object.fromEntries(Object.entries(data).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0)).slice(0,3));renderNews(last,"homeNews");});
  listen("site/publicActivities",data=>{
-  const entries=Object.entries(data).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
-  const productions=entries.filter(([id,a])=>["Concert","Culte"].includes(a.type));
-  document.getElementById("productionList").innerHTML=productions.map(([id,a])=>`
-   <div class="item"><h3>${safe(a.title)}</h3><span class="tag">${safe(a.type)}</span>
-   <p>${safe(a.description)}</p><p class="small">${dateText(a.date)}</p></div>`).join("")||"Aucune production publiée.";
-  document.getElementById("activityList").innerHTML=entries.map(([id,a])=>`
-   <div class="item"><h3>${safe(a.title)}</h3><span class="tag">${safe(a.type)}</span>
-   <p>${safe(a.description)}</p><p class="small">${dateText(a.date)}</p></div>`).join("")||"Aucune activité enregistrée.";
+  const entries=Object.entries(data).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0)),productions=entries.filter(([id,a])=>["Concert","Culte"].includes(a.type));
+  document.getElementById("productionList").innerHTML=productions.map(([id,a])=>`<div class="item"><h3>${safe(a.title)}</h3><span class="tag">${safe(a.type)}</span><p>${safe(a.description)}</p><p class="small">${dateText(a.date)}</p></div>`).join("")||"Aucune production publiée.";
+  document.getElementById("activityList").innerHTML=entries.map(([id,a])=>`<div class="item"><h3>${safe(a.title)}</h3><span class="tag">${safe(a.type)}</span><p>${safe(a.description)}</p><p class="small">${dateText(a.date)}</p></div>`).join("")||"Aucune activité enregistrée.";
  });
 }
-
 window.publishNews=async function(){
- if(!isAdmin)return;
- const title=document.getElementById("newsTitle").value.trim();
- const textValue=document.getElementById("newsText").value.trim();
- const category=document.getElementById("newsCategory").value;
+ if(!isAdmin)return;const title=document.getElementById("newsTitle").value.trim(),textValue=document.getElementById("newsText").value.trim(),category=document.getElementById("newsCategory").value;
  if(!title||!textValue){showMessage("newsMessage","Remplis le titre et le contenu.");return;}
- try{
-  await set(push(ref(db,"site/news")),{title,text:textValue,category,date:new Date().toLocaleString("fr-FR"),createdAt:Date.now(),createdBy:ADMIN_EMAIL});
-  document.getElementById("newsTitle").value="";
-  document.getElementById("newsText").value="";
-  showMessage("newsMessage","Publication enregistrée.");
- }catch(e){showMessage("newsMessage","Erreur : "+e.message);}
+ try{await set(push(ref(db,"site/news")),{title,text:textValue,category,date:new Date().toLocaleString("fr-FR"),createdAt:Date.now(),createdBy:ADMIN_EMAIL});document.getElementById("newsTitle").value="";document.getElementById("newsText").value="";showMessage("newsMessage","Publication enregistrée.");}
+ catch(e){showMessage("newsMessage","Erreur : "+e.message);}
 };
-
 window.saveMembers=async function(){
- if(!isAdmin)return;
- const partition=document.getElementById("partition").value;
- const names=document.getElementById("memberNames").value.split("\n").map(x=>x.trim()).filter(Boolean);
- const unique=[...new Set(names)];
- try{
-  await set(ref(db,"site/members/"+partition),unique);
-  showMessage("memberMessage",unique.length+" membres enregistrés pour "+partition+".");
- }catch(e){showMessage("memberMessage","Erreur : "+e.message);}
+ if(!isAdmin)return;const partition=document.getElementById("partition").value,names=document.getElementById("memberNames").value.split("\n").map(x=>x.trim()).filter(Boolean),unique=[...new Set(names)];
+ try{await set(ref(db,"site/members/"+partition),unique);showMessage("memberMessage",unique.length+" membres enregistrés pour "+partition+".");}
+ catch(e){showMessage("memberMessage","Erreur : "+e.message);}
 };
 
+/* Chaque nouvelle activité reçoit une première séance avec son propre registre. */
+function makeRegister(members){
+ const register={};
+ for(const [partition,names] of Object.entries(members||{})){
+  register[partition]={};
+  (Array.isArray(names)?names:Object.values(names||{})).forEach((name,i)=>{register[partition]["m"+i]={name,attendance:"absent"};});
+ }
+ return register;
+}
 window.createActivity=async function(){
  if(!isAdmin)return;
- const title=document.getElementById("activityTitle").value.trim();
- const type=document.getElementById("activityType").value;
- const date=document.getElementById("activityDate").value;
- const description=document.getElementById("activityDescription").value.trim();
- const msg=document.getElementById("activityMessage");
+ const title=document.getElementById("activityTitle").value.trim(),type=document.getElementById("activityType").value,date=document.getElementById("activityDate").value,description=document.getElementById("activityDescription").value.trim(),msg=document.getElementById("activityMessage");
  if(!title||!date){msg.textContent="Indique le titre et la date.";return;}
  try{
-  const membersSnap=await get(ref(db,"site/members"));
-  const members=membersSnap.val()||{};
-  const register={};
-  for(const [partition,names] of Object.entries(members)){
-   register[partition]={};
-   (Array.isArray(names)?names:Object.values(names)).forEach((name,i)=>{
-    register[partition]["m"+i]={name,attendance:"absent"};
-   });
-  }
-  const activityRef=push(ref(db,"site/activities"));
-  const id=activityRef.key;
-  const createdAt=Date.now();
+  const membersSnap=await get(ref(db,"site/members")),register=makeRegister(membersSnap.val()||{}),activityRef=push(ref(db,"site/activities")),id=activityRef.key,createdAt=Date.now();
   const publicData={title,type,date,description,createdAt,createdBy:ADMIN_EMAIL};
+  const firstSession={title:"Séance 1",date,createdAt,register};
+  await set(activityRef,{...publicData,sessions:{s1:firstSession}});
   await set(ref(db,"site/publicActivities/"+id),publicData);
-  await set(activityRef,{...publicData,register});
-  document.getElementById("activityTitle").value="";
-  document.getElementById("activityDescription").value="";
-  msg.textContent="Activité et registre créés avec "+Object.values(members).reduce((n,x)=>n+(Array.isArray(x)?x.length:Object.keys(x||{}).length),0)+" membres.";
+  document.getElementById("activityTitle").value="";document.getElementById("activityDescription").value="";
+  const count=Object.values(register).reduce((n,p)=>n+Object.keys(p).length,0);
+  msg.textContent="Activité créée avec sa première séance et "+count+" membres dans le registre.";
  }catch(e){msg.textContent="Erreur : "+e.message;}
 };
 
+/* Compatibilité : les anciens registres qui possèdent register sont convertis à la lecture en séance unique. */
+function getSessions(activity){
+ if(activity.sessions&&Object.keys(activity.sessions).length)return activity.sessions;
+ if(activity.register)return {legacy:{title:"Séance unique (ancien registre)",date:activity.date||"",createdAt:activity.createdAt||0,register:activity.register}};
+ return {};
+}
+function countRegister(register){
+ let total=0,attended=0;
+ Object.values(register||{}).forEach(part=>Object.values(part||{}).forEach(m=>{total++;if(m.attendance==="present"||m.attendance==="late")attended++;}));
+ return {total,attended,pct:total?Math.round(attended/total*100):0};
+}
 function loadAdminData(){
- listen("site/activities",data=>{
-  activitiesCache=data;
-  renderRegisters(data);
-  renderGeneralEvaluation();
- });
+ listen("site/activities",data=>{activitiesCache=data;renderRegisters(data);renderGeneralEvaluation();});
  listen("site/visitors",data=>{
-  const entries=Object.entries(data);
-  document.getElementById("visitorStats").innerHTML="<h3>"+entries.length+" visiteurs enregistrés</h3>";
-  document.getElementById("visitorList").innerHTML=entries.map(([uid,v])=>`
-   <div class="item"><strong>${safe(v.name)}</strong><p>${safe(v.function)} – ${safe(v.partition)}</p>
-   <span class="small">Inscription : ${v.registeredAt?new Date(v.registeredAt).toLocaleString("fr-FR"):""}</span></div>`).join("")||"Aucun visiteur.";
+  const entries=Object.entries(data);document.getElementById("visitorStats").innerHTML="<h3>"+entries.length+" visiteurs enregistrés</h3>";
+  document.getElementById("visitorList").innerHTML=entries.map(([uid,v])=>`<div class="item"><strong>${safe(v.name)}</strong><p>${safe(v.function)} – ${safe(v.partition)}</p><span class="small">Inscription : ${v.registeredAt?new Date(v.registeredAt).toLocaleString("fr-FR"):""}</span></div>`).join("")||"Aucun visiteur.";
  });
  listen("site/visits",data=>{
-  let entries=[];
-  Object.values(data).forEach(visits=>Object.values(visits||{}).forEach(v=>entries.push(v)));
-  entries.sort((a,b)=>(b.timestamp||0)-(a.timestamp||0));
-  document.getElementById("visitHistory").innerHTML=entries.slice(0,100).map(v=>`
-   <div class="item"><strong>${safe(v.name)}</strong><p>${safe(v.function)} – ${safe(v.partition)}</p>
-   <p>Page consultée : ${safe(v.page)}</p><span class="small">${safe(v.date)}</span></div>`).join("")||"Aucune visite enregistrée.";
+  let entries=[];Object.values(data).forEach(visits=>Object.values(visits||{}).forEach(v=>entries.push(v)));entries.sort((a,b)=>(b.timestamp||0)-(a.timestamp||0));
+  document.getElementById("visitHistory").innerHTML=entries.slice(0,100).map(v=>`<div class="item"><strong>${safe(v.name)}</strong><p>${safe(v.function)} – ${safe(v.partition)}</p><p>Page consultée : ${safe(v.page)}</p><span class="small">${safe(v.date)}</span></div>`).join("")||"Aucune visite enregistrée.";
  });
 }
-
 function renderRegisters(data){
  const entries=Object.entries(data||{}).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
  document.getElementById("registerList").innerHTML=entries.map(([id,a])=>{
-  let total=0,attended=0;
-  Object.values(a.register||{}).forEach(part=>Object.values(part||{}).forEach(m=>{
-   total++;if(m.attendance==="present"||m.attendance==="late")attended++;
-  }));
-  const pct=total?Math.round(attended/total*100):0;
-  return `<div class="item"><h3>${safe(a.title)}</h3><p>${safe(a.type)} – ${dateText(a.date)}</p>
-  <p>Participations : ${attended}/${total} – Taux : ${pct}%</p>
-  <button class="action" onclick="openRegister('${id}')">OUVRIR LE REGISTRE</button></div>`;
+  const sessions=getSessions(a),sessionRows=Object.entries(sessions),totals=sessionRows.reduce((acc,[sid,s])=>{const c=countRegister(s.register);acc.total+=c.total;acc.attended+=c.attended;return acc;},{total:0,attended:0}),pct=totals.total?Math.round(totals.attended/totals.total*100):0;
+  return `<div class="item"><h3>${safe(a.title)}</h3><p>${safe(a.type)} – ${dateText(a.date)}</p><p><strong>${sessionRows.length} séance(s)</strong> | Participations cumulées : ${totals.attended}/${totals.total} – ${pct}%</p><button class="action" onclick="openActivity('${id}')">GÉRER LES SÉANCES</button></div>`;
  }).join("")||"Aucun registre.";
 }
-
-window.openRegister=function(id){
- const a=activitiesCache[id];
- if(!a||!isAdmin)return;
- let html=`<h3>${safe(a.title)} — ${safe(a.date)}</h3>
- <p class="table-note">Choisis le statut de chaque membre, puis enregistre les modifications.</p>`;
- const partitions=Object.entries(a.register||{});
- if(!partitions.length)html+="<p class='notice'>Aucun membre n'était enregistré dans les partitions au moment de la création de cette activité.</p>";
+window.openActivity=function(id){
+ const a=activitiesCache[id];if(!a||!isAdmin)return;
+ const sessions=getSessions(a);let html=`<h3>${safe(a.title)} — ${safe(a.date)}</h3><p class="table-note">Chaque séance possède son propre registre. L'évaluation générale additionne toutes les séances.</p>`;
+ html+=`<div class="card"><h3>Ajouter une séance</h3><input id="newSessionTitle" placeholder="Nom de la séance (ex. Répétition 2)"><input id="newSessionDate" type="date"><button class="action" onclick="addSession('${id}')">AJOUTER LA SÉANCE ET SON REGISTRE</button><p class="table-note">Les membres actuels de toutes les partitions seront copiés automatiquement dans le nouveau registre.</p></div>`;
+ for(const [sid,s] of Object.entries(sessions)){
+  const c=countRegister(s.register);
+  html+=`<div class="item"><h3>${safe(s.title||"Séance")}</h3><p>Date : ${dateText(s.date)} | Présences : ${c.attended}/${c.total} (${c.pct}%)</p><button class="action" onclick="openSession('${id}','${sid}')">OUVRIR LE TABLEAU DE PRÉSENCE</button></div>`;
+ }
+ html+=`<button class="action" onclick="renderRegisterList()">RETOUR AUX ACTIVITÉS</button>`;
+ document.getElementById("registerList").innerHTML=html;
+};
+window.addSession=async function(id){
+ if(!isAdmin)return;
+ const title=document.getElementById("newSessionTitle").value.trim(),date=document.getElementById("newSessionDate").value;
+ if(!title||!date){alert("Indique le nom et la date de la séance.");return;}
+ try{
+  const snap=await get(ref(db,"site/members")),register=makeRegister(snap.val()||{}),sessionRef=push(ref(db,"site/activities/"+id+"/sessions"));
+  await set(sessionRef,{title,date,createdAt:Date.now(),register});
+  alert("Nouvelle séance créée avec son registre pour toutes les partitions."); 
+ }catch(e){alert("Erreur : "+e.message);}
+};
+window.openSession=function(activityId,sessionId){
+ const a=activitiesCache[activityId];if(!a||!isAdmin)return;
+ const sessions=getSessions(a),s=sessions[sessionId];if(!s)return;
+ let html=`<h3>${safe(a.title)} — ${safe(s.title||"Séance")}</h3><p>Date : ${dateText(s.date)}</p><p class="table-note">Modifie le statut de chaque membre puis enregistre. Présent et retard comptent dans l'évaluation.</p>`;
+ const partitions=Object.entries(s.register||{});
+ if(!partitions.length)html+="<p class='notice'>Aucun membre n'était enregistré dans les partitions au moment de la création de cette séance.</p>";
  for(const [partition,members] of partitions){
   html+=`<h3>${safe(partition)}</h3><div class="table-wrap"><table><thead><tr><th>N°</th><th>Nom du membre</th><th>Statut</th></tr></thead><tbody>`;
   for(const [key,m] of Object.entries(members||{})){
-   const selectId="att_"+id+"_"+partition+"_"+key;
-   const status=m.attendance||"absent";
-   html+=`<tr><td>${safe(key)}</td><td>${safe(m.name)}</td><td><select id="${safe(selectId)}">
-    <option value="present" ${status==="present"?"selected":""}>Présent</option>
-    <option value="late" ${status==="late"?"selected":""}>En retard</option>
-    <option value="absent" ${status==="absent"?"selected":""}>Absent</option>
-    <option value="excused" ${status==="excused"?"selected":""}>Absence justifiée</option>
-   </select></td></tr>`;
+   const selectId="att_"+activityId+"_"+sessionId+"_"+partition+"_"+key,status=m.attendance||"absent";
+   html+=`<tr><td>${safe(key)}</td><td>${safe(m.name)}</td><td><select id="${safe(selectId)}"><option value="present" ${status==="present"?"selected":""}>Présent</option><option value="late" ${status==="late"?"selected":""}>En retard</option><option value="absent" ${status==="absent"?"selected":""}>Absent</option><option value="excused" ${status==="excused"?"selected":""}>Absence justifiée</option></select></td></tr>`;
   }
   html+="</tbody></table></div>";
  }
- html+=`<button class="action" onclick="saveRegister('${id}')">ENREGISTRER LES PRÉSENCES</button>
- <button class="action" onclick="renderRegisterList()">RETOUR AUX REGISTRES</button>`;
+ html+=`<button class="action" onclick="saveSessionRegister('${activityId}','${sessionId}')">ENREGISTRER LES PRÉSENCES</button><button class="action" onclick="openActivity('${activityId}')">RETOUR AUX SÉANCES</button>`;
  document.getElementById("registerList").innerHTML=html;
 };
-
-window.renderRegisterList=function(){renderRegisters(activitiesCache);};
-
-window.saveRegister=async function(id){
- if(!isAdmin)return;
- const a=activitiesCache[id];if(!a)return;
+window.saveSessionRegister=async function(activityId,sessionId){
+ if(!isAdmin)return;const a=activitiesCache[activityId];if(!a)return;
+ const sessions=getSessions(a),s=sessions[sessionId];if(!s)return;
  const changes={};
- for(const [partition,members] of Object.entries(a.register||{})){
-  for(const [key,m] of Object.entries(members||{})){
-   const select=document.getElementById("att_"+id+"_"+partition+"_"+key);
-   if(select)changes[`site/activities/${id}/register/${partition}/${key}/attendance`]=select.value;
+ for(const [partition,members] of Object.entries(s.register||{}))for(const [key,m] of Object.entries(members||{})){
+  const select=document.getElementById("att_"+activityId+"_"+sessionId+"_"+partition+"_"+key);
+  if(select){
+   if(sessionId==="legacy")changes[`site/activities/${activityId}/register/${partition}/${key}/attendance`]=select.value;
+   else changes[`site/activities/${activityId}/sessions/${sessionId}/register/${partition}/${key}/attendance`]=select.value;
   }
  }
- try{
-  if(Object.keys(changes).length)await update(ref(db),changes);
-  alert("Présences enregistrées. L'évaluation générale sera actualisée automatiquement.");
- }catch(e){alert("Erreur : "+e.message);}
+ try{if(Object.keys(changes).length)await update(ref(db),changes);alert("Présences enregistrées. L'évaluation cumulative sera actualisée automatiquement.");}
+ catch(e){alert("Erreur : "+e.message);}
 };
 
+/* L'évaluation parcourt toutes les séances de chaque activité, anciennes et nouvelles. */
 function buildEvaluation(){
  const people={};
- const sessions=Object.entries(activitiesCache||{});
- for(const [activityId,activity] of sessions){
-  for(const [partition,members] of Object.entries(activity.register||{})){
-   for(const [memberKey,member] of Object.entries(members||{})){
-    const name=String(member.name||"").trim();
-    if(!name)continue;
-    const identity=partition+"|"+name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ");
-    if(!people[identity])people[identity]={partition,name,sessions:0,present:0,late:0,absent:0,excused:0};
-    const p=people[identity];
-    p.sessions++;
-    const status=member.attendance||"absent";
-    if(status==="present")p.present++;
-    else if(status==="late")p.late++;
-    else if(status==="excused")p.excused++;
-    else p.absent++;
+ for(const [activityId,activity] of Object.entries(activitiesCache||{})){
+  for(const [sessionId,session] of Object.entries(getSessions(activity))){
+   for(const [partition,members] of Object.entries(session.register||{})){
+    for(const [memberKey,member] of Object.entries(members||{})){
+     const name=String(member.name||"").trim();if(!name)continue;
+     const identity=partition+"|"+name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ");
+     if(!people[identity])people[identity]={partition,name,sessions:0,present:0,late:0,absent:0,excused:0};
+     const p=people[identity];p.sessions++;const status=member.attendance||"absent";
+     if(status==="present")p.present++;else if(status==="late")p.late++;else if(status==="excused")p.excused++;else p.absent++;
+    }
    }
   }
  }
- return Object.values(people).map(p=>{
-  p.participations=p.present+p.late;
-  p.rate=p.sessions?Math.round(p.participations/p.sessions*100):0;
-  p.eligible=p.rate>=75;
-  return p;
- });
+ return Object.values(people).map(p=>{p.participations=p.present+p.late;p.rate=p.sessions?Math.round(p.participations/p.sessions*100):0;p.eligible=p.rate>=75;return p;});
 }
-
 window.renderGeneralEvaluation=function(){
- const target=document.getElementById("generalEvaluation");
- if(!target)return;
- const filter=document.getElementById("evaluationPartition")?.value||"TOUS";
- const sort=document.getElementById("evaluationSort")?.value||"desc";
+ const target=document.getElementById("generalEvaluation");if(!target)return;
+ const filter=document.getElementById("evaluationPartition")?.value||"TOUS",sort=document.getElementById("evaluationSort")?.value||"desc";
  let rows=buildEvaluation().filter(p=>filter==="TOUS"||p.partition===filter);
- rows.sort((a,b)=>{
-  if(sort==="name")return a.name.localeCompare(b.name,"fr");
-  if(sort==="asc")return a.rate-b.rate||a.name.localeCompare(b.name,"fr");
-  return b.rate-a.rate||a.name.localeCompare(b.name,"fr");
- });
- const total=rows.length;
- const eligible=rows.filter(p=>p.eligible).length;
- const average=total?Math.round(rows.reduce((s,p)=>s+p.rate,0)/total):0;
- const stats=document.getElementById("evaluationStats");
- stats.innerHTML=`
-  <div class="stat"><span>Membres évalués</span><strong>${total}</strong></div>
-  <div class="stat"><span>Admissibles (≥ 75 %)</span><strong>${eligible}</strong></div>
-  <div class="stat"><span>Non admissibles</span><strong>${total-eligible}</strong></div>
-  <div class="stat"><span>Taux moyen</span><strong>${average}%</strong></div>`;
- if(!rows.length){target.innerHTML="Aucune donnée d'évaluation disponible. Crée une activité avec un registre et enregistre les présences.";return;}
- target.innerHTML=`<div class="table-wrap"><table>
- <thead><tr><th>Rang</th><th>Nom</th><th>Partition</th><th>Séances</th><th>Présent</th><th>Retard</th><th>Absent</th><th>Excusé</th><th>Participation</th><th>Évaluation</th></tr></thead>
- <tbody>${rows.map((p,index)=>`<tr>
- <td>${index+1}</td><td><strong>${safe(p.name)}</strong></td><td>${safe(p.partition)}</td>
- <td>${p.sessions}</td><td>${p.present}</td><td>${p.late}</td><td>${p.absent}</td><td>${p.excused}</td>
- <td><strong>${p.participations}/${p.sessions} (${p.rate}%)</strong></td>
- <td class="${p.eligible?"good":"bad"}">${p.eligible?"ADMISSIBLE":"NON ADMISSIBLE"}</td>
- </tr>`).join("")}</tbody></table></div>`;
+ rows.sort((a,b)=>{if(sort==="name")return a.name.localeCompare(b.name,"fr");if(sort==="asc")return a.rate-b.rate||a.name.localeCompare(b.name,"fr");return b.rate-a.rate||a.name.localeCompare(b.name,"fr");});
+ const total=rows.length,eligible=rows.filter(p=>p.eligible).length,average=total?Math.round(rows.reduce((s,p)=>s+p.rate,0)/total):0;
+ document.getElementById("evaluationStats").innerHTML=`<div class="stat"><span>Membres évalués</span><strong>${total}</strong></div><div class="stat"><span>Admissibles (≥ 75 %)</span><strong>${eligible}</strong></div><div class="stat"><span>Non admissibles</span><strong>${total-eligible}</strong></div><div class="stat"><span>Taux moyen</span><strong>${average}%</strong></div>`;
+ if(!rows.length){target.innerHTML="Aucune donnée d'évaluation disponible. Crée une activité avec une séance et enregistre les présences.";return;}
+ target.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Rang</th><th>Nom</th><th>Partition</th><th>Séances</th><th>Présent</th><th>Retard</th><th>Absent</th><th>Excusé</th><th>Participation</th><th>Évaluation</th></tr></thead><tbody>${rows.map((p,index)=>`<tr><td>${index+1}</td><td><strong>${safe(p.name)}</strong></td><td>${safe(p.partition)}</td><td>${p.sessions}</td><td>${p.present}</td><td>${p.late}</td><td>${p.absent}</td><td>${p.excused}</td><td><strong>${p.participations}/${p.sessions} (${p.rate}%)</strong></td><td class="${p.eligible?"good":"bad"}">${p.eligible?"ADMISSIBLE":"NON ADMISSIBLE"}</td></tr>`).join("")}</tbody></table></div>`;
 };
 </script>
 </body>
 </html>
-
